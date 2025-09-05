@@ -25,7 +25,7 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
   const [query, setQuery] = useState("");
   const [isModal, setIsModal] = useState(false);
   const [debouncedQuery] = useDebounce(query, 400);
-  
+
   useEffect(() => {
     setPage(1);
   }, [debouncedQuery, tag]);
@@ -37,7 +37,7 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
     refetchOnMount: false,
     initialData,
   });
-  
+
   const handleCreateNote = () => {
     setIsModal(true);
   };
@@ -49,7 +49,6 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
     <>
       <div className={css.app}>
         <header className={css.toolbar}>
-
           <SearchBox
             value={query}
             onChange={(query: string) => setQuery(query)}
@@ -66,7 +65,6 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
           <button onClick={handleCreateNote} className={css.button}>
             Create note +
           </button>
-
         </header>
 
         {isModal && (
@@ -84,10 +82,7 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
         {data?.notes && data?.notes?.length > 0 && (
           <NoteList notes={data.notes} />
         )}
-
       </div>
     </>
   );
 }
-
-

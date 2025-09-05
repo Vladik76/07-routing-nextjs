@@ -7,7 +7,7 @@ import { fetchNoteById } from "@/lib/api";
 import Modal from "@/components/Modal/Modal";
 import css from "./NotePreview.module.css";
 
-type NoteDetailsClientProps = { id: string | number };
+type NoteDetailsClientProps = { id: string };
 
 export default function NoteDetailsClient({ id }: NoteDetailsClientProps) {
   const router = useRouter();
@@ -17,8 +17,8 @@ export default function NoteDetailsClient({ id }: NoteDetailsClientProps) {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["note", +id],
-    queryFn: () => fetchNoteById(+id),
+    queryKey: ["note", id],
+    queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
 

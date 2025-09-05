@@ -26,7 +26,9 @@ const TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 if (!TOKEN) {
   if (process.env.NODE_ENV !== "production") {
-    throw new Error("❌ NEXT_PUBLIC_NOTEHUB_TOKEN is not defined in environment variables");
+    throw new Error(
+      "❌ NEXT_PUBLIC_NOTEHUB_TOKEN is not defined in environment variables"
+    );
   } else {
     console.warn("⚠️ Warning: NoteHub token is missing — requests may fail.");
   }
@@ -39,7 +41,6 @@ const noteServiceClient = axios.create({
   },
 });
 
-
 export async function fetchNotes({ search, page = 1, tag }: FetchNotesParams) {
   const params: FetchNotesParams = {
     page,
@@ -47,18 +48,24 @@ export async function fetchNotes({ search, page = 1, tag }: FetchNotesParams) {
   };
 
   if (search) params.search = search;
-  if (tag && tag !== 'All') params.tag = tag;
+  if (tag && tag !== "All") params.tag = tag;
 
-  const response = await noteServiceClient.get<FetchNotesHTTPResponse>("/", { params });
+  const response = await noteServiceClient.get<FetchNotesHTTPResponse>("/", {
+    params,
+  });
   return response.data;
 }
 
-export async function fetchNoteById(id: number) {
+export async function fetchNoteById(id: string) {
   const response = await noteServiceClient.get<Note>(`/${id}`);
   return response.data;
 }
 
-export async function createNote({ title, content = "", tag }: CreateNoteParams) {
+export async function createNote({
+  title,
+  content = "",
+  tag,
+}: CreateNoteParams) {
   const response = await noteServiceClient.post<Note>("/", {
     title,
     content,
@@ -67,8 +74,7 @@ export async function createNote({ title, content = "", tag }: CreateNoteParams)
   return response.data;
 }
 
-export async function deleteNote(id: number) {
+export async function deleteNote(id: string) {
   const response = await noteServiceClient.delete<Note>(`/${id}`);
   return response.data;
 }
-

@@ -12,4 +12,3 @@ export default async function Notes({ params }: Props) {
 
   return <NotesClient initialData={data} tag={selectedTag} />;
 }
-
