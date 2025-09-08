@@ -35,7 +35,6 @@ export default function NotesClient({ initialData, tag }: NotesClientProps) {
     queryFn: () => fetchNotes({ page: page, search: debouncedQuery, tag: tag }),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
-    initialData,
   });
 
   const handleCreateNote = () => {
